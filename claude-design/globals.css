@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   TOKENS — thème conservé, palette étendue de deux nuances de service
+   ========================================================================== */
+:root {
+  /* Canaux RVB : indispensables pour que Tailwind applique les modificateurs
+     d'opacité (ink/25, cream-light/50…) sur des couleurs pilotées par variable. */
+  --cream-rgb: 235 230 220;
+  --cream-light-rgb: 245 242 236;
+  --cream-card-rgb: 240 235 227;
+  --ink-rgb: 17 17 17;
+  --ink-soft-rgb: 42 41 38;
+  --muted-rgb: 92 92 92;
+  --banner-rgb: 245 230 66;
+
+  /* Alias utilisables directement en CSS et en JS */
+  --color-cream: rgb(var(--cream-rgb));
+  --color-cream-light: rgb(var(--cream-light-rgb));
+  --color-cream-card: rgb(var(--cream-card-rgb));
+  --color-ink: rgb(var(--ink-rgb));
+  --color-ink-soft: rgb(var(--ink-soft-rgb));
+  --color-muted: rgb(var(--muted-rgb));
+  --color-banner: rgb(var(--banner-rgb));
+  --color-border: var(--color-ink);
+
+  --line: rgb(var(--ink-rgb) / 0.12);
+  --line-strong: rgb(var(--ink-rgb) / 0.22);
+
+  --shell-x: 1.25rem;
+  --header-h: 84px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --shell-x: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-cream-light);
+  }
+
+  /* Focus clavier visible et cohérent avec le thème */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ==========================================================================
+   LENIS
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   TEXTURE — grain papier
+   ========================================================================== */
+.noise {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+
+/* SIGNATURE — trame de plan d'architecte.
+   Le centre d'affaires se raconte par son plan : la grille structure la page. */
+.plan-grid {
+  pointer-events: none;
+  background-image: linear-gradient(
+      to right,
+      var(--line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 40%,
+    #000 20%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
+/* Colonnes verticales fines, rappel des trames de plan */
+.plan-columns {
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 6)
+  );
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+.section-shell {
+  @apply relative mx-auto w-full max-w-shell;
+  padding-left: var(--shell-x);
+  padding-right: var(--shell-x);
+}
+
+.rule {
+  @apply h-px w-full;
+  background: var(--line);
+}
+
+/* Étiquette de données — la voix "technique" du centre d'affaires */
+.data-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.22em] text-muted md:text-[11px];
+}
+
+.data-value {
+  @apply font-mono text-[11px] uppercase tracking-[0.14em] text-ink md:text-xs;
+}
+
+/* ==========================================================================
+   LIENS & BOUTONS
+   ========================================================================== */
+.link-hover {
+  @apply relative inline-block;
+}
+.link-hover::after {
+  content: "";
+  @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-hover:hover::after,
+.link-hover:focus-visible::after {
+  @apply origin-left scale-x-100;
+}
+
+/* Bouton à remplissage vertical */
+.btn-fill {
+  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden border border-ink px-6 py-4;
+  @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink;
+}
+.btn-fill::before {
+  content: "";
+  @apply absolute inset-0 -z-10 origin-bottom scale-y-0 bg-ink;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-fill:hover::before,
+.btn-fill:focus-visible::before {
+  @apply origin-top scale-y-100;
+}
+.btn-fill:hover,
+.btn-fill:focus-visible {
+  color: var(--color-cream-light);
+}
+
+.btn-solid {
+  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-ink px-6 py-3;
+  @apply font-mono text-[11px] uppercase tracking-[0.18em] text-cream-light;
+}
+.btn-solid::before {
+  content: "";
+  @apply absolute inset-0 -z-10 origin-bottom scale-y-0 bg-banner;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-solid:hover::before,
+.btn-solid:focus-visible::before {
+  @apply origin-top scale-y-100;
+}
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  color: var(--color-ink);
+}
+
+.pill-nav-active {
+  @apply rounded-full bg-cream-light px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink;
+}
+
+/* ==========================================================================
+   FORMULAIRE
+   ========================================================================== */
+.field-box {
+  @apply relative border-b border-ink/25 bg-transparent transition-colors duration-500;
+}
+.field-box:focus-within {
+  border-color: var(--color-ink);
+}
+.field-box label {
+  @apply mb-1 block font-mono text-[10px] uppercase tracking-[0.2em] text-muted;
+}
+.field-box input,
+.field-box select,
+.field-box textarea {
+  @apply w-full bg-transparent py-3 text-[15px] text-ink outline-none placeholder:text-ink/25;
+}
+.field-box select {
+  @apply cursor-pointer;
+}
+
+/* ==========================================================================
+   TYPO GÉANTE / MARQUEE
+   ========================================================================== */
+.bg-word {
+  @apply pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none;
+  @apply font-display uppercase leading-none tracking-tightest text-ink;
+  font-size: clamp(5rem, 20vw, 15rem);
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+.marquee-slow {
+  animation-duration: 70s;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Wordmark évidé qui se remplit au survol */
+.wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  transition: color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wordmark-outline:hover {
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   CURSEUR
+   ========================================================================== */
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  label {
+    cursor: none;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — on rend tout statique et on rend le curseur système
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  label {
+    cursor: auto;
+  }
+}

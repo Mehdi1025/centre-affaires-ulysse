@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   TOKENS DE THÈME (source de vérité, aussi consommés par tailwind.config.ts)
+   ========================================================================== */
+:root {
+  --color-ink: #08080a; /* noir profond */
+  --color-anthracite: #17171a; /* gris anthracite */
+  --color-offwhite: #f4f1ea; /* blanc cassé */
+  --color-accent: #3b5bff; /* bleu électrique (accent principal) */
+  /* Alternative dorée discrète : --color-accent: #b99154; */
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    /* On masque le curseur natif : le CustomCursor prend le relais (desktop). */
+    background-color: var(--color-ink);
+  }
+
+  @media (pointer: fine) {
+    body,
+    a,
+    button,
+    [role="button"] {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-offwhite);
+  }
+}
+
+/* ==========================================================================
+   LENIS (smooth scroll) — reset recommandé
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   AMBIANCE : grain + halos animés (aurora)
+   ========================================================================== */
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -8%, 0) scale(1.15);
+  }
+}
+.aurora {
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+.aurora-slow {
+  animation: aurora-drift 22s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .aurora-slow {
+    animation: none;
+  }
+}
