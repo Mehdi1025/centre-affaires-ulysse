@@ -122,7 +122,7 @@ export default function RootLayout({
         {/* Accès clavier : première tabulation = saut au contenu */}
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:bg-ink focus:px-5 focus:py-3 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.18em] focus:text-cream-light"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:bg-brand focus:px-5 focus:py-3 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.18em] focus:text-white"
         >
           Aller au contenu
         </a>

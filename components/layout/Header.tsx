@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   AnimatePresence,
@@ -68,9 +69,9 @@ export default function Header() {
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-        className="relative z-[55] bg-banner px-4 py-2.5 text-center"
+        className="relative z-[55] bg-brand px-4 py-2.5 text-center"
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink md:text-[11px]">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white md:text-[11px]">
           Plateau 118 m² disponible — Illzach, à 4 min de Mulhouse
         </span>
       </motion.div>
@@ -80,8 +81,8 @@ export default function Header() {
         transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
         className={`sticky top-0 z-50 border-b transition-colors duration-500 ${
           scrolled
-            ? "border-ink/10 bg-cream/85 backdrop-blur-xl"
-            : "border-transparent bg-cream"
+            ? "border-ink/10 bg-white/90 backdrop-blur-xl"
+            : "border-transparent bg-white"
         }`}
       >
         <div className="mx-auto grid max-w-shell grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-4 md:px-8 md:py-5">
@@ -103,20 +104,18 @@ export default function Header() {
           <Link
             href="#accueil"
             aria-label="Centre d'Affaires Ulysse — retour en haut"
-            className="group text-center font-display leading-[0.82] tracking-tightest"
+            className="group relative block"
             onMouseEnter={() => setCursor("hover")}
             onMouseLeave={resetCursor}
           >
-            <span className="block overflow-hidden text-2xl md:text-3xl">
-              <span className="block transition-transform duration-700 ease-expo group-hover:-translate-y-0.5">
-                ULY
-              </span>
-            </span>
-            <span className="block overflow-hidden text-2xl md:text-3xl">
-              <span className="block transition-transform duration-700 ease-expo group-hover:translate-y-0.5">
-                SSE
-              </span>
-            </span>
+            <Image
+              src="/logo-centreaffaires.jpg"
+              alt="Centre d'affaires Ulysse — Bureaux et services sur mesure"
+              width={220}
+              height={72}
+              priority
+              className="h-11 w-auto transition-opacity duration-500 group-hover:opacity-85 md:h-14"
+            />
           </Link>
 
           <div className="flex items-center justify-end gap-5 md:gap-7">
@@ -182,7 +181,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
           transition={{ duration: 0.75, ease: EASE_CURTAIN }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-ink px-5 pb-8 pt-24 lg:hidden"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-brand px-5 pb-8 pt-24 lg:hidden"
         >
           <div className="noise absolute inset-0 opacity-[0.08]" />
 
@@ -224,7 +223,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <Link
               href="#contact"
               onClick={onClose}
-              className="flex w-full items-center justify-center bg-banner py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink"
+              className="flex w-full items-center justify-center bg-white py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-brand"
             >
               Réserver une visite
             </Link>

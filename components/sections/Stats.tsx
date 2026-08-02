@@ -29,7 +29,7 @@ export default function Stats() {
     <section
       ref={ref}
       id="chiffres"
-      className="relative overflow-hidden bg-ink py-24 md:py-32"
+      className="relative overflow-hidden bg-brand py-24 md:py-32"
     >
       <div className="noise absolute inset-0 opacity-[0.08]" />
       <div className="section-shell relative">
@@ -61,7 +61,7 @@ export default function Stats() {
             className="mt-12 max-w-3xl font-display text-[clamp(1.75rem,4.4vw,3.25rem)] uppercase leading-[1] tracking-tightest text-cream-light md:mt-16"
           >
             La logistique de côté,
-            <span className="block font-serif normal-case italic tracking-normal text-banner">
+            <span className="block font-serif normal-case italic tracking-normal text-white/90">
               l&apos;attention sur votre activité.
             </span>
           </motion.h2>

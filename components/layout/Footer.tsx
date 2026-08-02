@@ -138,7 +138,7 @@ export default function Footer() {
             <Link
               href="#accueil"
               aria-label="Remonter en haut de page"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-ink transition-colors duration-500 hover:bg-ink hover:text-cream-light"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-ink transition-colors duration-500 hover:bg-brand hover:text-white hover:border-brand"
               onMouseEnter={() => setCursor("hover")}
               onMouseLeave={resetCursor}
             >

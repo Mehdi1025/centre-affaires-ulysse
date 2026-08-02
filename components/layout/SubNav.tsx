@@ -26,7 +26,7 @@ export default function SubNav({ className = "" }: { className?: string }) {
   return (
     <nav
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full bg-ink p-1.5 shadow-[0_16px_50px_rgba(0,0,0,0.22)]",
+        "inline-flex items-center gap-0.5 rounded-full bg-brand p-1.5 shadow-[0_16px_50px_rgba(59,121,195,0.35)]",
         className
       )}
       aria-label="Navigation secondaire"
@@ -44,14 +44,14 @@ export default function SubNav({ className = "" }: { className?: string }) {
             {isActive && (
               <motion.span
                 layoutId="subnav-pill"
-                className="absolute inset-0 rounded-full bg-cream-light"
+                className="absolute inset-0 rounded-full bg-white"
                 transition={{ type: "spring", stiffness: 320, damping: 32 }}
               />
             )}
             <span
               className={cn(
                 "relative z-[1]",
-                isActive ? "text-ink" : "text-cream-light/70 hover:text-cream-light"
+                isActive ? "text-brand" : "text-white/70 hover:text-white"
               )}
             >
               {item.label}

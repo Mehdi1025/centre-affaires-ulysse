@@ -11,9 +11,10 @@ const config: Config = {
         ink: "rgb(var(--ink-rgb) / <alpha-value>)",
         "ink-soft": "rgb(var(--ink-soft-rgb) / <alpha-value>)",
         muted: "rgb(var(--muted-rgb) / <alpha-value>)",
+        brand: "rgb(var(--brand-rgb) / <alpha-value>)",
+        "brand-dark": "rgb(var(--brand-dark-rgb) / <alpha-value>)",
         banner: "rgb(var(--banner-rgb) / <alpha-value>)",
-        /* Alias conservés pour compatibilité (SectionHeading / MagneticButton) */
-        accent: "rgb(var(--banner-rgb) / <alpha-value>)",
+        accent: "rgb(var(--brand-rgb) / <alpha-value>)",
         offwhite: "rgb(var(--cream-light-rgb) / <alpha-value>)",
       },
       fontFamily: {

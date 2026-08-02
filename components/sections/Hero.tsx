@@ -163,7 +163,7 @@ export default function Hero() {
             <motion.div
               key={s.k}
               variants={fadeUp}
-              className="bg-cream p-5 transition-colors duration-500 hover:bg-cream-light md:p-6"
+              className="bg-white p-5 transition-colors duration-500 hover:bg-cream-light md:p-6"
             >
               <dt className="data-label">{s.k}</dt>
               <dd className="mt-2 font-display text-sm uppercase tracking-tight md:text-base">

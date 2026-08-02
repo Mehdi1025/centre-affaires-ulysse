@@ -75,7 +75,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       {shouldPlay !== true && (
         <div
           aria-hidden
-          className={`pointer-events-none fixed inset-0 z-[201] bg-ink transition-opacity duration-500 ease-out ${
+          className={`pointer-events-none fixed inset-0 z-[201] bg-brand transition-opacity duration-500 ease-out ${
             shouldPlay === null ? "opacity-100" : "opacity-0"
           }`}
         />

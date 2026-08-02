@@ -47,7 +47,7 @@ export default function Interlude() {
             />
           </motion.div>
 
-          <div className="absolute inset-0 bg-gradient-to-t from-cream/80 via-cream/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/10 to-transparent" />
           <div className="noise absolute inset-0 opacity-[0.04]" />
 
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-10">

@@ -125,8 +125,8 @@ export default function Contact() {
                 transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
                 className="flex min-h-[420px] flex-col justify-center border border-ink bg-cream p-10 md:p-14"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-banner">
-                  <Check className="h-5 w-5" strokeWidth={2} />
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand">
+                  <Check className="h-5 w-5 text-white" strokeWidth={2} />
                 </span>
                 <h3 className="mt-8 font-display text-3xl uppercase leading-tight tracking-tightest">
                   Demande reçue

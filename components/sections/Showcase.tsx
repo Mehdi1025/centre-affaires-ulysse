@@ -307,7 +307,7 @@ export default function Showcase() {
               >
                 <span
                   className={`block h-px transition-all duration-700 ease-expo ${
-                    i === index ? "w-[52px] bg-ink" : "w-7 bg-ink/15 group-hover:bg-ink/30"
+                    i === index ? "w-[52px] bg-brand" : "w-7 bg-ink/15 group-hover:bg-brand/30"
                   }`}
                 />
               </button>

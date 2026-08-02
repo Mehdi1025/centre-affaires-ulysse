@@ -46,7 +46,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       {!leaving && (
         <motion.div
           key="preloader"
-          className="fixed inset-0 z-[200] flex flex-col justify-between overflow-hidden bg-ink px-5 py-6 md:px-8 md:py-8"
+          className="fixed inset-0 z-[200] flex flex-col justify-between overflow-hidden bg-brand px-5 py-6 md:px-8 md:py-8"
           exit={{ opacity: 1 }}
           transition={{ duration: 1.3 }}
           aria-hidden
@@ -55,13 +55,13 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
 
           {/* Panneaux du rideau : ils se séparent au départ */}
           <motion.div
-            className="absolute inset-x-0 top-0 z-[2] h-1/2 bg-ink"
+            className="absolute inset-x-0 top-0 z-[2] h-1/2 bg-brand"
             initial={{ y: 0 }}
             exit={{ y: "-101%" }}
             transition={{ duration: 1, ease: EASE_CURTAIN, delay: 0.15 }}
           />
           <motion.div
-            className="absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-ink"
+            className="absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-brand"
             initial={{ y: 0 }}
             exit={{ y: "101%" }}
             transition={{ duration: 1, ease: EASE_CURTAIN, delay: 0.15 }}
@@ -100,7 +100,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
                 ))}
               </h1>
 
-              <span className="shrink-0 font-mono text-[clamp(1.75rem,6vw,4rem)] leading-none tracking-tight text-banner tabular-nums">
+              <span className="shrink-0 font-mono text-[clamp(1.75rem,6vw,4rem)] leading-none tracking-tight text-white tabular-nums">
                 {String(progress).padStart(3, "0")}
               </span>
             </div>
@@ -109,7 +109,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
             <div className="mt-6">
               <div className="h-px w-full bg-cream-light/15">
                 <motion.div
-                  className="h-px origin-left bg-banner"
+                  className="h-px origin-left bg-white"
                   style={{ scaleX: progress / 100 }}
                 />
               </div>

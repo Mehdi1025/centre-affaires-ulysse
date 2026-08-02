@@ -211,7 +211,7 @@ export default function Espaces() {
             <div className="h-px w-full bg-ink/15">
               <motion.div
                 style={{ scaleX: scrollYProgress }}
-                className="h-px origin-left bg-ink"
+                className="h-px origin-left bg-brand"
               />
             </div>
           </div>
@@ -244,7 +244,7 @@ function SpaceCard({ space }: { space: (typeof SPACES)[number] }) {
         <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.2em] text-cream-light mix-blend-difference">
           {space.ref}
         </span>
-        <span className="absolute right-4 top-4 rounded-full bg-banner px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">
+        <span className="absolute right-4 top-4 rounded-full bg-brand px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white">
           {space.status}
         </span>
       </div>
